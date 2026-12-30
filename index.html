@@ -127,7 +127,7 @@ h2{font-size:22px;line-height:1.1;margin:0 0 12px;font-weight:800;font-stretch:1
 .sl span{display:flex;justify-content:space-between;gap:12px}.sl output{font-weight:450;color:var(--soft);font-size:15px;text-align:right}
 input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--act);display:block;touch-action:pan-y}
 .note{font-size:14px;color:var(--soft);max-width:75ch;margin:32px 0 0}
-#radio{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#play-game,#radio{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .r{display:none!important}
 .radio{overflow:hidden}
 .radio .r{display:revert!important}.radio .x,.radio main{display:none!important}
@@ -148,15 +148,33 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--act);displa
 .radio.idle{cursor:none}.radio.idle .go{opacity:0;pointer-events:none}
 .radio h1{font-size:22px}
 @media(min-width:900px){.radio .stage>div{display:grid;grid-template:"c t" auto "c n" auto "g g" auto/minmax(0,1fr) minmax(0,1.1fr);gap:0 4vw}.radio #chord{grid-area:c;align-self:center}.radio #title{grid-area:t;align-self:end}.radio #now{grid-area:n}.radio .go{grid-area:g;margin-top:16px}}
-@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:20px 6px}#chord{font-size:64px}#now{margin:4px 0 10px;font-size:16px;line-height:1.35;min-height:2.7em}#chart div{font-size:14px;padding:0 6px;min-height:38px}html:not(.radio) .go{gap:8px}html:not(.radio) .go button{min-width:0;padding:0 4px;min-height:52px;font-size:16px}#roll{height:120px}#sheet section{margin-bottom:14px}}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:20px 6px}#chord{font-size:64px}#now{margin:4px 0 10px;font-size:16px;line-height:1.35;min-height:2.7em}#chart div{font-size:14px;padding:0 6px;min-height:38px}html:not(.radio) .go{gap:8px}html:not(.radio) .go{gap:6px}html:not(.radio) .go button{min-width:0;padding:0 3px;min-height:52px;font-size:clamp(14px,4vw,16px)}#roll{height:120px}#sheet section{margin-bottom:14px}}
 @media(max-width:1099px){html:not(.radio) .stage{grid-template-columns:minmax(0,1fr);gap:12px}html:not(.radio):not(.chart) #chart{display:none}}
 @media(min-width:1100px){#fold{display:none}html:not(.radio) header>.in{position:relative}
 html:not(.radio) .deck{position:absolute;left:50%;top:0;margin:0;transform:translateX(-50%);--h:82px}
 html:not(.radio) .stage{gap:calc(var(--d0) + 72px);--d0:clamp(320px,38vw,480px);grid-template-columns:repeat(2,minmax(0,1fr));min-height:calc(var(--d0)/2 + 60px);padding-block:18px 24px;align-items:center}
 html:not(.radio) #chord{font-size:clamp(64px,7.4vw,100px)}html:not(.radio) #now{margin-bottom:12px;font-size:16px;line-height:1.35}
-html:not(.radio) .go{gap:8px}html:not(.radio) .go button{padding:0 4px;font-size:16px;min-height:48px;flex:1 1 auto;min-width:0}
+html:not(.radio) .go{gap:8px}html:not(.radio) .go button{padding:0 3px;font-size:15px;min-height:48px;flex:1 1 auto;min-width:0}
 html:not(.radio) #chart div{font-size:14px;padding:0 6px}}
 @media(max-width:800px){.deck{margin-top:8px;--h:52px;--d:min(330px,84vw)}}
+.gaming header,.gaming main,.gaming #shade{display:none!important}.gaming,.gaming body{overflow:hidden}
+#game{position:fixed;inset:0;z-index:8;background:var(--field);color:#fff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;padding-top:env(safe-area-inset-top,0px)}#game[hidden]{display:none}
+.gtop{position:relative;z-index:2;width:min(100%,560px);display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:center;gap:12px;padding:8px 12px}.gtop p{margin:0}
+.gtop button{min-width:48px;height:44px;border:2px solid #fff9;border-radius:99px;background:none;color:#fff;font-weight:750;padding:0 14px;cursor:pointer;display:grid;place-items:center}.gtop svg{width:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#g-score{font-size:clamp(20px,6.2vw,28px);font-weight:900;font-variant-numeric:tabular-nums}#g-streak{text-align:right;white-space:nowrap;font-weight:750;color:var(--pop);font-size:clamp(14px,4vw,17px)}
+#g-now{margin:0;padding:0 16px;font-size:14px;min-height:1.4em;line-height:1.4;text-align:center;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+#field{flex:1 1 0;min-height:0;width:min(100%,560px);touch-action:none;cursor:pointer}
+#pads{width:min(100%,560px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px max(10px,env(safe-area-inset-bottom,0px));touch-action:none}
+#pads button{height:clamp(76px,13vh,112px);border:3px solid #fff;border-radius:18px;background:#0003;color:#fff;font-weight:850;font-size:18px;cursor:pointer;touch-action:none}#pads button{transition:background .12s,box-shadow .12s}#pads button.on{background:#ffffff55;transform:translateY(3px)}#pads button.perfect{background:var(--pop);color:#141214;box-shadow:0 0 0 5px color-mix(in srgb,var(--pop) 45%,#0000)}#pads button.good{background:#fff;color:#141214}#pads button.ok{background:#ffffff90;color:#141214}#pads button.miss{border-color:#fff5;opacity:.6}
+#g-streak.up{animation:bump .35s}@keyframes bump{40%{transform:scale(1.45)}}
+kbd{display:none;font:inherit;font-weight:500;font-size:14px;opacity:.8}@media(hover:hover) and (pointer:fine){kbd{display:block}}
+#card{position:absolute;inset:0;display:grid;place-items:center;background:#0009;padding:16px;overflow-y:auto}#card[hidden]{display:none}
+#card>div{width:min(100%,400px);background:var(--bg);color:var(--ink);border-radius:22px;padding:22px 18px;display:grid;gap:12px;text-align:center}#card>div[hidden]{display:none}#card h2{margin:0;font-size:28px}#card p{margin:0;line-height:1.4}
+.gstyle{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;font-size:18px}.gstyle button,.sync button{height:44px;border:2px solid var(--line);border-radius:12px;background:none;font-weight:800;font-size:20px;cursor:pointer}
+.opts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.opts button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:none;font-weight:750;cursor:pointer}.opts button[aria-checked=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+.big{min-height:60px;border:0;border-radius:99px;background:var(--pop);color:#141214;font-weight:850;font-size:20px;cursor:pointer;touch-action:manipulation}#g-tap{min-height:130px;border-radius:22px;touch-action:none}
+.plain{min-height:44px;border:0;background:none;text-decoration:underline;font-weight:650;cursor:pointer}.sync{display:grid;grid-template-columns:1fr 44px 74px 44px;gap:6px;align-items:center}.sync #g-sync{font-size:15px}.sync output{font-size:14px;color:var(--soft)}
+#g-hint{font-size:15px}#g-best,#g-detail{color:var(--soft);font-size:15px}#g-final{font-size:44px;font-weight:900;line-height:1.05!important}
 @media(prefers-reduced-motion:reduce){.strip.go2 svg,.spin .rim{animation:none}.fan button{animation:none}*{transition:none!important}}
 </style></head><body>
 <header>
@@ -170,13 +188,28 @@ html:not(.radio) #chart div{font-size:14px;padding:0 6px}}
   </div>
   <div class="stage">
    <div><h2 id="title" class="r"></h2><div class="head"><div id="chord" aria-hidden="true"></div><button id="fold" class="x" aria-expanded="false" aria-controls="chart">Chart</button></div><p id="now" aria-live="off"></p>
-    <div class="go"><button id="play">Play</button><button id="lick">Lick</button><button id="tune" class="x" aria-label="Sample: a short tune with a beginning and an end">Sample</button><button id="radio" class="x" aria-label="Radio mode">Radio</button><button id="skip" class="r">Next set</button><label class="pick r">New set every <select id="setlen"><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label><button id="exit" class="r">Leave radio</button></div></div>
+    <div class="go"><button id="play">Play</button><button id="lick">Lick</button><button id="tune" class="x" aria-label="Sample: a short tune with a beginning and an end">Sample</button><button id="radio" class="x" aria-label="Radio mode">Radio</button><button id="play-game" class="x" aria-label="Play along: a rhythm game">Game</button><button id="skip" class="r">Next set</button><label class="pick r">New set every <select id="setlen"><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label><button id="exit" class="r">Leave radio</button></div></div>
    <div id="chart" class="x" aria-label="Chord chart"></div>
   </div>
  </div>
  <canvas id="roll" aria-label="Notes as they are played"></canvas>
  <div class="strip r" id="strip" aria-hidden="true"></div>
 </header>
+<div id="game" hidden>
+ <div class="gtop"><button id="g-exit" aria-label="Leave the game"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button><p id="g-score" aria-live="off">0</p><p id="g-streak"></p><button id="g-pause">Pause</button></div>
+ <p id="g-now"></p>
+ <canvas id="field" aria-label="Notes falling towards three lanes"></canvas>
+ <div id="pads"><button data-l="0">Low<kbd>J</kbd></button><button data-l="1">Mid<kbd>K</kbd></button><button data-l="2">High<kbd>L</kbd></button></div>
+ <div id="card" role="dialog" aria-label="Game">
+  <div id="g-setup"><h2>Play along</h2>
+   <div class="gstyle"><button id="g-prev" aria-label="Previous style">‹</button><strong id="g-style"></strong><button id="g-next" aria-label="Next style">›</button></div>
+   <div class="opts" id="g-part" role="radiogroup" aria-label="Who you play"></div><div class="opts" id="g-level" role="radiogroup" aria-label="Level"></div><div class="opts" id="g-len" role="radiogroup" aria-label="Length"></div>
+   <p id="g-hint">Tap the notes. Hold the long ones. When a long note bends, slide with it.</p><p id="g-best"></p><button class="big" id="g-start">Start</button>
+   <div class="sync"><button id="g-sync">Fix the timing</button><button id="g-less" aria-label="Count taps earlier">−</button><output id="g-off"></output><button id="g-more" aria-label="Count taps later">+</button></div></div>
+  <div id="g-cal"><h2>Tap with the beat</h2><p>Tap the button each time you <strong>hear</strong> the click. Keep going until it says done.</p><button class="big" id="g-tap">Tap</button><p id="g-caltext"></p><button class="plain" id="g-calstop">Cancel</button></div>
+  <div id="g-end"><h2 id="g-title"></h2><p id="g-final"></p><p id="g-detail"></p><button class="plain" id="g-learn"></button><button class="big" id="g-again">Play again</button><button class="plain" id="g-back">Change settings</button></div>
+ </div>
+</div>
 <div id="shade"></div>
 <main id="tray">
  <button id="tab" aria-expanded="false" aria-controls="sheet" aria-label="Open settings"><span class="strip" id="lid"></span><b><svg viewBox="0 0 20 20"><path d="M10 5 17 15H3Z"/></svg></b></button>
@@ -193,7 +226,7 @@ html:not(.radio) #chart div{font-size:14px;padding:0 6px}}
     <label class="row">Stop after <select id="timer"><option value="0">Never</option><option value="25">25 min</option><option value="50">50 min</option><option value="90">90 min</option></select></label></div>
     <label class="row">Wander to new chords and keys <input type="checkbox" id="roam"></label><div id="play-sl"></div><label class="row">Soloist <select id="lead"><option value="rotate">Take turns</option><option value="vibes">Vibes</option><option value="keys">Keys</option><option value="guitar">Guitar</option><option value="none">No solos</option></select></label><label class="row">Line clichés <input type="checkbox" id="cliche"></label><label class="row">Half-step spice <input type="checkbox" id="halfstep"></label></details>
    <details id="d-mix"><summary>Mix</summary><div id="mix-sl"></div></details>
-   <details id="d-about"><summary>About the band</summary><p class="note">Everything is improvised and synthesized here as you listen. The arrangements follow tips from <a href="https://www.youtube.com/@HelloFoe" target="_blank" rel="noopener">Hello Foe</a>’s how-to videos. This is a fan project: Hello Foe isn’t involved, and no recordings are used. In bossa the triangle earns its place and the bass rhythm never changes. In jazz the ride is the base, the bass walks in long lines, the chords arrive early and avoid the 1, and the second Lick is a half-step too high on purpose. Jazz-hop does the opposite: half-time drums, a bass that sits still, and chords right on the 1. Latin follows the clave, and its El Lick, worked out by ear from Hello Foe’s video, is a different phrase from The Lick. Vaporwave is one hook that never changes while everything piles up around it, wobbling like an old tape and skipping on purpose; it samples nobody but itself. Lofi is a tired piano, a lazy beat, an interlude, one weird chord and birds. Blues says a phrase, repeats it, then resolves it. Funk lines the bass up with the kick and believes that repetition legitimizes. Electro swing plays a tune, records itself, and chops up the recording. Coloured notes joined by a line are line clichés: one note walking while the chord holds still. Under Instruments you can swap who sits in each chair. Radio mode fills the screen and moves between the nine styles in sets. Space plays or pauses, and L calls The Lick. On an iPhone, check the silent switch if you hear nothing.</p></details></section>
+   <details id="d-about"><summary>About the band</summary><p class="note">Everything is improvised and synthesized here as you listen. The arrangements follow tips from <a href="https://www.youtube.com/@HelloFoe" target="_blank" rel="noopener">Hello Foe</a>’s how-to videos. This is a fan project: Hello Foe isn’t involved, and no recordings are used. In bossa the triangle earns its place and the bass rhythm never changes. In jazz the ride is the base, the bass walks in long lines, the chords arrive early and avoid the 1, and the second Lick is a half-step too high on purpose. Jazz-hop does the opposite: half-time drums, a bass that sits still, and chords right on the 1. Latin follows the clave, and its El Lick, worked out by ear from Hello Foe’s video, is a different phrase from The Lick. Vaporwave is one hook that never changes while everything piles up around it, wobbling like an old tape and skipping on purpose; it samples nobody but itself. Lofi is a tired piano, a lazy beat, an interlude, one weird chord and birds. Blues says a phrase, repeats it, then resolves it. Funk lines the bass up with the kick and believes that repetition legitimizes. Electro swing plays a tune, records itself, and chops up the recording. Coloured notes joined by a line are line clichés: one note walking while the chord holds still. Under Instruments you can swap who sits in each chair. Radio mode fills the screen and moves between the nine styles in sets. Game turns the band into a rhythm game: play the drums, the bass or the solo. Space plays or pauses, and L calls The Lick. On an iPhone, check the silent switch if you hear nothing.</p></details></section>
  </div></div>
 </main>
 <script src="engine.js"></script>
@@ -257,21 +290,21 @@ function boot(){
  if(!el){el=document.createElement('audio');el.src=silentWav();el.loop=true;el.setAttribute('playsinline','');el.volume=.01}
  el.play()?.catch(()=>{});
  if(!ctx){ctx=new(self.AudioContext||self.webkitAudioContext)({latencyHint:'playback'});G=graph(ctx);setMix(G,ctx,true);G.master.gain.value=0;
-  const src=`importScripts(${JSON.stringify(new URL('engine.js',document.baseURI).href)});let b;setInterval(()=>postMessage({tick:1}),400);onmessage=({data:d})=>{if(d.init)b=new Combo.Band(d.init);if(d.set)b.set(d.set);if(d.lick)b.lick();if(d.finish)b.finish();if(d.tune)b.restart(true,true);if(d.next){const m=b.next();m.sr=b.sr;m.gen=d.next;postMessage(m,m.stems.map(x=>x.buffer))}}`;
+  const src=`importScripts(${JSON.stringify(new URL('engine.js',document.baseURI).href)});let b;setInterval(()=>postMessage({tick:1}),400);onmessage=({data:d})=>{if(d.init)b=new Combo.Band(d.init);if(d.set)b.set(d.set);if(d.lick)b.lick();if(d.finish)b.finish();if(d.tune)b.restart(true,true);else if(d.intro)b.restart(true);if(d.next){const m=b.next();m.sr=b.sr;m.gen=d.next;postMessage(m,m.stems.map(x=>x.buffer))}}`;
   worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
   worker.onmessage=({data:m})=>{if(!m.tick){asked=false;if(m.gen===gen+1)enqueue(m)}pump()};
   worker.onerror=e=>say('The band hit a wrong note: '+e.message);
   worker.postMessage({init:{sr:ctx.sampleRate,settings:s}})}
  ctx.resume()}
 function enqueue(m){const sr=ctx.sampleRate,min=Math.ceil((ctx.currentTime+.06)*sr);if(frame<min)frame=min;
- const t=frame/sr,n=play1(ctx,G,m,t),ff=PROGS[m.chorus.prog].feel+(dim(m)?'-dim':'');if(ff!==fxFeel){fxFeel=ff;setFx(G,ff,t)}if(m.final){fxFeel='';if(/^lofi/.test(ff))G.amb.gain.setTargetAtTime(0,t+m.len/m.sr*.35,m.len/m.sr*.18)}frame+=m.len;delete m.stems;m.t=t;m.node=n;sched.push(m);if(m.final){if(radio&&ending!=='stop')nextSet(m);else over=true}bars++;n.onended=()=>{n.disconnect();pump()}}
+ const t=frame/sr,n=play1(ctx,G,m,t),ff=PROGS[m.chorus.prog].feel+(dim(m)?'-dim':'');if(ff!==fxFeel){fxFeel=ff;setFx(G,ff,t)}if(m.final){fxFeel='';if(/^lofi/.test(ff))G.amb.gain.setTargetAtTime(0,t+m.len/m.sr*.35,m.len/m.sr*.18)}frame+=m.len;delete m.stems;m.t=t;m.node=n;sched.push(m);gbar(m);if(m.final){if(radio&&ending!=='stop')nextSet(m);else over=true}bars++;n.onended=()=>{n.disconnect();pump()}}
 // Keep a few seconds queued when visible so controls feel quick, and more when hidden so a throttled tab never runs dry.
 function pump(){if(!ctx||!playing)return;const now=ctx.currentTime;
- if(over){const l=sched[sched.length-1];if(now>l.t+l.len/l.sr){over=false;ending='';stopAt=0;$('timer').value='0';pause()}return}
+ if(over){const l=sched[sched.length-1];if(now>l.t+l.len/l.sr){over=false;ending='';stopAt=0;$('timer').value='0';pause();endGame()}return}
  while(sched.length>1&&sched[1].t<now-8)sched.shift();
  if(stopAt&&now>stopAt-6&&ending!=='stop'){ending='stop';worker.postMessage({finish:1})}
  if(radio&&setEnd&&now>setEnd&&!ending)wrap();
- if(!asked&&frame/ctx.sampleRate-now<(document.hidden?20:2.8)){asked=true;worker.postMessage({next:gen+1})}}
+ if(!asked&&frame/ctx.sampleRate-now<(document.hidden?20:game.on?4.2:2.8)){asked=true;worker.postMessage({next:gen+1})}}
 function start(){try{boot()}catch(e){return say('This browser refused to start audio: '+e.message)}
  clearTimeout(suspendT);playing=true;G.master.gain.cancelScheduledValues(ctx.currentTime);G.master.gain.setTargetAtTime(mix.volume**2*1.5,ctx.currentTime,.05);pump();ui();raf()}
 function pause(){playing=false;G.master.gain.cancelScheduledValues(ctx.currentTime);G.master.gain.setTargetAtTime(0,ctx.currentTime,.04);suspendT=setTimeout(()=>{ctx.suspend();el.pause()},260);ui();if(radio){wake();$('air').textContent='Paused'}}
@@ -342,6 +375,103 @@ const sl=([k,n,a=0,b=1,st=.01])=>`<label class="sl"><span>${n}<output id="o-${k}
 $('play-sl').innerHTML=PLAY.map(sl).join('');$('mix-sl').innerHTML=MIX.map(x=>sl(x)).join('');
 for(const[k]of PLAY)$('r-'+k).oninput=e=>{mood='';push({[k]:+e.target.value})};
 for(const[k]of MIX)$('r-'+k).oninput=e=>{mix[k]=+e.target.value;if(G)setMix(G,ctx);save();ui()};
+// ---- the game: notes fall to three lanes and the listener taps along
+const {tapChart,LEVELS}=self.Combo,game={on:false,state:'setup',part:'drums',level:'easy',len:'tune',off:0,best:{},taps:[],st:{},flash:[0,0,0],pops:[],bits:[],mult:1},gcv=$('field'),g3=gcv.getContext('2d');
+const GKEY='endless-combo-game';try{const d=JSON.parse(localStorage.getItem(GKEY));for(const k of['part','level','len','off','best'])if(d&&d[k]!=null)game[k]=d[k]}catch(e){}
+const gsave=()=>{try{localStorage.setItem(GKEY,JSON.stringify({part:game.part,level:game.level,len:game.len,off:game.off,best:game.best}))}catch(e){}};
+// The audio clock only ticks in steps, so ride on the smooth page clock and nudge it towards the audio one. What is heard runs a little behind both.
+let clk=null;const songAt=ms=>{const now=performance.now()/1000,raw=ctx.currentTime-now;if(clk===null||Math.abs(raw-clk)>.12||ctx.state!=='running')clk=raw;else clk+=(raw-clk)*.04;return clk+ms/1000-(ctx.outputLatency||0)-.012-game.off/1000};
+const LANES=['J','K','L'],card=x=>{$('card').hidden=!x;for(const k of['setup','cal','end'])$('g-'+k).hidden=k!==x;game.state=x||'play'};
+const OPTS={part:[['drums','Drums'],['bass','Bass'],['solo','Solo']],level:[['easy','Easy'],['medium','Medium'],['hard','Hard']],len:[['tune','One tune'],['endless','Endless']]};
+for(const k in OPTS){$('g-'+k).innerHTML=OPTS[k].map(([v,t])=>`<button role="radio" data-v="${v}">${t}</button>`).join('');$('g-'+k).onclick=e=>{const v=e.target.dataset.v;if(v){game[k]=v;gsave();gui()}}}
+const bestKey=()=>[s.feel,game.part,game.level].join('-');
+function gui(){$('g-style').textContent=STYLES.find(x=>x[0]===s.feel)[1];for(const k in OPTS)for(const b of $('g-'+k).children)b.setAttribute('aria-checked',b.dataset.v===game[k]);const b=game.best[bestKey()];$('g-best').textContent=b?`Your best: ${b.toLocaleString()}`:'No score here yet';$('g-off').textContent=(game.off>0?'+':'')+game.off+' ms'}
+function openGame(){tray(false);if(radio)radioOff();if(playing)pause();game.on=true;root.classList.add('gaming');$('game').hidden=false;$('g-now').textContent='';game.taps=[];gscore(true);card('setup');gui();gdraw()}
+function closeGame(){calStop();if(playing)pause();game.on=false;$('game').hidden=true;root.classList.remove('gaming');lastPos='';lastKey='';try{lock?.release()}catch(e){}ui();raf()}
+function startGame(){clearTimeout(suspendT);calStop();game.taps=[];game.st={};game.pops=[];Object.assign(game,{score:0,streak:0,top:0,n:{perfect:0,good:0,ok:0,miss:0,held:0,drop:0},errs:[],mult:1,bits:[],cheer:null,lost:0});fingers.clear();gscore();
+ start();flush();pend=false;frame=Math.round((ctx.currentTime+3.4)*ctx.sampleRate);game.t0=frame/ctx.sampleRate;clk=null;worker.postMessage(game.len==='tune'?{tune:1}:{set:{jump:1},intro:1});card('');$('g-pause').textContent='Pause';keepAwake();pump();raf()}
+// Called for every new bar the band writes.
+function gbar(m){if(!game.on||game.state!=='play')return;const{taps}=tapChart(m,game.part,game.level,game.st);for(const t of taps)game.taps.push({t:m.t+t.t,lane:t.lane,lick:t.lick,pair:t.pair,rep:m.rep||0,done:0,end:t.end?m.t+t.end:0,path:t.path?t.path.map(p=>({t:m.t+p.t,lane:p.lane})):null})}
+function gscore(zero){$('g-score').textContent=zero?'0':Math.round(game.score).toLocaleString();$('g-streak').textContent=!zero&&game.streak>2?`Run ${game.streak}${game.mult>1?' ×'+game.mult:''}`:''}
+const POINTS={perfect:100,good:60,ok:30},WORD={perfect:'Perfect!',good:'Good',ok:'OK',miss:'Miss'},calm=matchMedia('(prefers-reduced-motion:reduce)');
+const padFlash=(lane,k,ms=170)=>{const el=$('pads').children[lane];el.classList.remove('perfect','good','ok','miss');void el.offsetWidth;el.classList.add(k);clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove(k),ms)};
+const buzz=x=>{try{navigator.vibrate?.(x)}catch(e){}};
+// Bits that fly off a good hit; more of them the better it was.
+function sparks(lane,n,power){if(calm.matches)return;for(let i=0;i<n;i++){const a=-Math.PI*Math.random(),v=power*(.4+Math.random()*.6);game.bits.push({lane,x:0,y:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,at:performance.now(),size:2.5+Math.random()*4})}if(game.bits.length>160)game.bits.splice(0,game.bits.length-160)}
+function setMult(rep){const old=game.mult;game.mult=Math.min(4,1+Math.floor(game.streak/10))+Math.min(3,Math.max(0,rep-1));if(game.mult>old){game.cheer={text:'×'+game.mult,at:performance.now()};const el=$('g-streak');el.classList.remove('up');void el.offsetWidth;el.classList.add('up')}}
+function judge(n,k,err){n.done=k;game.n[k]++;const hit=k!=='miss';if(!hit&&game.streak>9)game.lost=performance.now();game.streak=hit?game.streak+1:0;game.top=Math.max(game.top,game.streak);setMult(n.rep);let got=0;
+ if(hit){got=POINTS[k]*game.mult*(n.lick?2:1);game.score+=got;game.errs.push(err);sparks(n.lane,{perfect:14,good:7,ok:3}[k]*(n.lick?2:1),{perfect:330,good:230,ok:150}[k]);buzz(k==='perfect'?14:7);if(n.end){n.holding=true;n.grace=n.t+.15;n.at=n.lane}}
+ game.pops.push({lane:n.lane,k,got,hint:k==='good'||k==='ok'?(err>0?'a bit late':'a bit early'):'',at:performance.now(),lick:n.lick&&hit});if(game.pops.length>10)game.pops.shift();padFlash(n.lane,k);gscore()}
+// What each finger or key is holding down right now, by lane.
+const fingers=new Map(),held=lane=>{for(const l of fingers.values())if(l===lane)return true;return false};
+const laneAt=(n,t)=>{let l=n.path[0].lane;for(const p of n.path)if(p.t<=t)l=p.lane;return l};
+const atBend=(n,t,w)=>n.path.some((p,i)=>i&&Math.abs(p.t-t)<w);
+function gtap(lane,stamp,id){fingers.set(id,lane);const el=$('pads').children[lane];el.classList.add('on');game.flash[lane]=performance.now();if(game.state!=='play'||!playing)return;
+ const t=songAt(stamp),w=.15*LEVELS[game.level].win;let best=null;for(const n of game.taps)if(!n.done&&n.lane===lane&&Math.abs(n.t-t)<=w&&(!best||Math.abs(n.t-t)<Math.abs(best.t-t)))best=n;
+ if(!best){const sliding=game.taps.some(n=>n.holding&&n.path.some(p=>p.lane===lane));if(game.level==='hard'&&!sliding){game.streak=0;game.mult=1;gscore()}return}
+ const e=t-best.t,a=Math.abs(e)/LEVELS[game.level].win;judge(best,a<.055?'perfect':a<.1?'good':'ok',e*1000)}
+function glift(id){const lane=fingers.get(id);if(lane==null)return;fingers.delete(id);if(!held(lane))$('pads').children[lane].classList.remove('on')}
+function gmove(id,lane){const old=fingers.get(id);if(old==null||old===lane)return;fingers.set(id,lane);if(!held(old))$('pads').children[old].classList.remove('on');$('pads').children[lane].classList.add('on');game.flash[lane]=performance.now()}
+// Long notes: stay on the right lane. Changing lanes has some slack either side, and letting go at the very end is fine.
+function gholds(now){for(const n of game.taps){if(!n.holding)continue;const l=laneAt(n,now);if(l!==n.at&&held(l)){n.at=l;game.score+=50*game.mult;sparks(l,10,260);buzz(10);game.pops.push({lane:l,k:'good',word:'Slide',got:50*game.mult,hint:'',at:performance.now()})}
+  const on=held(l)||atBend(n,now,.24)&&n.path.some(p=>held(p.lane));if(on)n.grace=now+.14;
+  if(now>=n.end-.12*LEVELS[game.level].win&&(on||now<n.grace+.05)){n.holding=false;n.kept=true;game.n.held++;const got=Math.round((n.end-n.t)*100)*game.mult;game.score+=got;game.streak++;game.top=Math.max(game.top,game.streak);setMult(n.rep);sparks(l,16,300);padFlash(l,'perfect',240);buzz(18);game.pops.push({lane:l,k:'perfect',word:'Held!',got,hint:'',at:performance.now()});gscore()}
+  else if(!on&&now>n.grace){n.holding=false;n.lost=true;game.n.drop++;if(game.level!=='easy'){if(game.streak>9)game.lost=performance.now();game.streak=0;game.mult=1}game.pops.push({lane:l,k:'miss',word:'Let go',got:0,hint:'',at:performance.now()});padFlash(l,'miss');gscore()}
+  else if(on&&Math.random()<.35)sparks(l,1,190)}}
+function gdraw(){const d=devicePixelRatio||1,w=gcv.clientWidth,h=gcv.clientHeight;if(gcv.width!==Math.round(w*d)||gcv.height!==Math.round(h*d)){gcv.width=Math.round(w*d);gcv.height=Math.round(h*d)}
+ g3.setTransform(d,0,0,d,0,0);g3.clearRect(0,0,w,h);const css=getComputedStyle(root),pop=css.getPropertyValue('--pop').trim(),L=w/3,Y=h-34,R=Math.min(27,L*.24),ms=performance.now(),live=ctx&&game.state==='play',now=live?songAt(ms):0,fall=LEVELS[game.level].fall,cx=l=>l*L+L/2,yAt=t=>Y-(t-now)/fall*Y,jazz=s.feel==='jazz';
+ if(live&&playing)gholds(now);
+ for(let i=0;i<3;i++){const f=Math.max(0,1-(ms-game.flash[i])/180),busy=game.taps.some(n=>n.holding&&n.at===i);g3.fillStyle='#000000';g3.globalAlpha=i%2?.1:.17;g3.fillRect(i*L,0,L,h);
+  // The floor of each lane glows brighter as the multiplier climbs.
+  const glow=Math.min(.5,(game.mult-1)*.1)+f*.35+(busy?.3:0);if(glow>.01){const g=g3.createLinearGradient(0,Y,0,Y-h*.45);g.addColorStop(0,pop);g.addColorStop(1,'transparent');g3.globalAlpha=glow;g3.fillStyle=g;g3.fillRect(i*L,Y-h*.45,L,h*.45+34)}
+  g3.globalAlpha=.8;g3.strokeStyle=busy?pop:'#ffffff';g3.lineWidth=busy?6:3;g3.beginPath();g3.arc(cx(i),Y,R*(1-f*.14),0,7);g3.stroke()}
+ g3.globalAlpha=1;g3.fillStyle='#ffffff';g3.fillRect(0,Y-1.5,w,3);
+ if(live){const wait=game.t0-now;if(wait>0&&wait<3.2){g3.textAlign='center';g3.font='900 96px Archivo,sans-serif';g3.fillText(Math.ceil(wait),w/2,h*.45)}
+  const late=.15*LEVELS[game.level].win,size=y=>R*(.62+.38*Math.min(1,Math.max(0,y/Y)));
+  for(const n of game.taps)if(!n.done&&playing&&now-n.t>late)judge(n,'miss');
+  // Ribbons for long notes, drawn first so the notes sit on top.
+  for(const n of game.taps){if(!n.end||n.kept||yAt(n.end)>h||yAt(n.t)<-20)continue;const from=n.holding?now:n.t,pts=[[cx(n.holding?laneAt(n,now):n.lane),Math.min(yAt(from),n.holding?Y:h+40)]];
+   n.path.forEach((p,i)=>{if(!i||p.t+.08<from)return;const a=cx(n.path[i-1].lane),b=cx(p.lane),y1=yAt(Math.max(from,p.t-.13)),y2=yAt(p.t+.08);pts.push([a,y1],[b,y2])});pts.push([cx(n.path[n.path.length-1].lane),yAt(n.end)]);
+   g3.lineJoin=g3.lineCap='round';g3.beginPath();pts.forEach(([x,y],i)=>i?g3.lineTo(x,y):g3.moveTo(x,y));g3.globalAlpha=n.done==='miss'||n.lost?.16:n.holding?.95:.5;g3.strokeStyle=n.holding||n.lick?pop:'#ffffff';g3.lineWidth=R*(n.holding?1.15:.95);g3.stroke();
+   if(!n.lost&&n.done!=='miss'){const y=yAt(n.end);g3.globalAlpha=.9;g3.fillStyle='#ffffff';g3.fillRect(cx(n.path[n.path.length-1].lane)-R*.6,y-2.5,R*1.2,5)}}
+  // A bar joins two notes that belong together.
+  g3.strokeStyle='#ffffff';g3.lineCap='butt';for(let i=1;i<game.taps.length;i++){const a=game.taps[i-1],b=game.taps[i];if(a.pair&&b.pair&&a.t===b.t&&!a.done&&!b.done){const y=yAt(a.t);if(y<-30||y>h+30)continue;g3.globalAlpha=.85;g3.lineWidth=size(y)*.42;g3.beginPath();g3.moveTo(cx(a.lane),y);g3.lineTo(cx(b.lane),y);g3.stroke()}}
+  for(const n of game.taps){if(n.done&&n.done!=='miss')continue;const y=yAt(n.t);if(y<-30||y>h+30)continue;const x=cx(n.lane),q=size(y);
+   g3.globalAlpha=n.done==='miss'?.22:1;g3.fillStyle=n.lick?pop:'#ffffff';g3.beginPath();if(jazz)g3.rect(x-q*1.25,y-q*.62,q*2.5,q*1.24);else g3.arc(x,y,q,0,7);g3.fill();if(n.lick){g3.strokeStyle='#ffffff';g3.lineWidth=3;g3.stroke()}
+   if(n.end&&n.done!=='miss'){g3.fillStyle=css.getPropertyValue('--field').trim();g3.beginPath();g3.arc(x,y,q*.4,0,7);g3.fill()}}
+  while(game.taps.length&&Math.max(game.taps[0].t,game.taps[0].end)<now-2)game.taps.shift();
+  let m=null;for(const x of sched)if(x.t<=now)m=x;if(m){const txt=role(m);if($('g-now').textContent!==txt)$('g-now').textContent=txt}}
+ game.bits=game.bits.filter(b=>{const a=(ms-b.at)/1000;if(a>.55)return false;g3.globalAlpha=1-a/.55;g3.fillStyle=b.size>4?'#ffffff':pop;g3.beginPath();g3.arc(cx(b.lane)+b.vx*a,Y+b.vy*a+520*a*a,b.size,0,7);g3.fill();return true});
+ // Only the latest word per lane stays readable; older ones make way.
+ game.pops=game.pops.filter((p,i,a)=>ms-p.at<620&&!a.some((q,j)=>j>i&&q.lane===p.lane));
+ g3.textAlign='center';for(const p of game.pops){const a=(ms-p.at)/620;if(a>1)continue;const x=cx(p.lane),rise=Y-48-a*34,great=p.k==='perfect';g3.globalAlpha=1-a*a;
+  if(p.k!=='miss'){g3.strokeStyle=great?pop:'#ffffff';for(const k of great?[1,.6]:[1]){g3.lineWidth=(great?7:4)*(1-a)+.5;g3.beginPath();g3.arc(x,Y,R+a*(great?62:36)*k,0,7);g3.stroke()}if(a<.16){g3.fillStyle='#ffffff';g3.globalAlpha=1-a*6;g3.beginPath();g3.arc(x,Y,R*1.1,0,7);g3.fill();g3.globalAlpha=1}}
+  const big=a<.12&&!calm.matches?1+(1-a/.12)*.35:1;g3.fillStyle=great?pop:'#ffffff';g3.font=`850 ${Math.round((great?23:19)*big)}px Archivo,sans-serif`;const say=(p.lick?'Lick! ':'')+(p.word||WORD[p.k]);g3.lineJoin='round';g3.strokeStyle='#141214';g3.lineWidth=5;g3.strokeText(say,x,rise);g3.fillText(say,x,rise);g3.font='700 14px Archivo,sans-serif';g3.fillStyle='#ffffff';const sub=p.hint||(p.got?'+'+p.got:'');if(sub){g3.lineWidth=4;g3.strokeText(sub,x,rise+17);g3.fillText(sub,x,rise+17)}}
+ if(game.cheer){const a=(ms-game.cheer.at)/800;if(a<1){g3.globalAlpha=(1-a)*.85;g3.fillStyle=pop;g3.font=`900 ${Math.round(90+a*50)}px Archivo,sans-serif`;g3.fillText(game.cheer.text,w/2,h*.4)}}
+ if(game.lost){const a=(ms-game.lost)/500;if(a<1){g3.globalAlpha=(1-a)*.3;g3.fillStyle='#000000';g3.fillRect(0,0,w,h)}}
+ g3.globalAlpha=1}
+function endGame(){if(!game.on||game.state!=='play')return;game.score=Math.round(game.score);const n=game.n,hit=n.perfect+n.good+n.ok,all=hit+n.miss,longs=n.held+n.drop,pct=all?Math.round(100*(n.perfect+n.good*.75+n.ok*.4+n.held)/(all+longs)):0,k=bestKey(),old=game.best[k]||0,rec=game.score>old;if(rec){game.best[k]=game.score;gsave()}
+ $('g-title').textContent=pct>=95?'Hired on the spot':pct>=85?'One of the band':pct>=70?'Solid groove':pct>=50?'Finding the pocket':'Everyone starts somewhere';$('g-final').textContent=game.score.toLocaleString();
+ $('g-detail').textContent=`${pct}% accuracy. Perfect ${n.perfect}, good ${n.good}, OK ${n.ok}, missed ${n.miss}.${longs?` Held ${n.held} of ${longs} long notes.`:''} Longest run: ${game.top}.${rec&&all?old?' New best!':' First score here!':old?` Best: ${old.toLocaleString()}.`:''}`;
+ const e=[...game.errs].sort((a,b)=>a-b),mid=e.length>=12?Math.round(e[e.length>>1]/5)*5:0;game.hint=Math.abs(mid)>=25?mid:0;$('g-learn').hidden=!game.hint;$('g-learn').textContent=game.hint?`You were usually ${Math.abs(mid)} ms ${mid>0?'late':'early'}. Correct for that?`:'';card('end');gdraw()}
+// Timing setup: play clicks, compare with the taps, and keep the middle value.
+let cal=null;function calStop(){if(!cal)return;for(const o of cal.nodes)try{o.stop()}catch(e){}cal=null;clearTimeout(suspendT);suspendT=setTimeout(()=>{if(!playing)ctx.suspend()},300)}
+function calStart(){try{boot()}catch(e){return}clearTimeout(suspendT);clk=null;const t0=ctx.currentTime+1.2,at=Array.from({length:14},(_,i)=>t0+i*.6);cal={at,errs:[],nodes:at.map(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=1250;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.1);return o})};$('g-caltext').textContent='Listen for the first few…';card('cal')}
+function calTap(e){if(!cal)return;const t=songAt(e.timeStamp)+game.off/1000;let d=9;for(const c of cal.at)if(Math.abs(t-c)<Math.abs(d))d=t-c;if(Math.abs(d)>.3)return;cal.errs.push(d*1000);$('g-caltext').textContent=`${Math.min(8,cal.errs.length)} of 8`;if(cal.errs.length>=8){const v=cal.errs.slice(1).sort((a,b)=>a-b);game.off=Math.round(v[3]/5)*5;gsave();calStop();gui();card('setup');$('g-best').textContent=`Done. Timing set to ${game.off} ms.`}}
+$('play-game').onclick=openGame;// Leaving mid-game shows the score first.
+const leave=()=>{if(game.state==='play'&&game.score){pause();endGame()}else closeGame()};$('g-exit').onclick=leave;$('g-start').onclick=$('g-again').onclick=startGame;$('g-back').onclick=()=>{card('setup');gui()};
+$('g-learn').onclick=()=>{game.off+=game.hint;game.hint=0;gsave();$('g-learn').hidden=true;gui()};$('g-less').onclick=()=>{game.off-=10;gsave();gui()};$('g-more').onclick=()=>{game.off+=10;gsave();gui()};
+$('g-sync').onclick=calStart;$('g-calstop').onclick=()=>{calStop();card('setup')};$('g-tap').onpointerdown=calTap;
+$('g-pause').onclick=()=>{if(game.state!=='play')return;toggle();$('g-pause').textContent=playing?'Pause':'Resume';clk=null;for(const n of game.taps)if(n.holding){n.holding=false;n.kept=true}if(playing)raf()};
+$('g-prev').onclick=()=>{choose(-1,0);gui()};$('g-next').onclick=()=>{choose(1,0);gui()};
+const laneOf=e=>Math.min(2,Math.max(0,Math.floor((e.clientX-gcv.getBoundingClientRect().left)/gcv.clientWidth*3)));
+for(const el of[gcv,$('pads')]){el.onpointerdown=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}gtap(laneOf(e),e.timeStamp,e.pointerId)};el.onpointermove=e=>gmove(e.pointerId,laneOf(e));el.onpointerup=el.onpointercancel=e=>glift(e.pointerId);el.oncontextmenu=e=>e.preventDefault()}
+const keyLane=e=>({j:0,k:1,l:2,ArrowLeft:0,ArrowDown:1,ArrowRight:2}[e.key.length===1?e.key.toLowerCase():e.key]);
+addEventListener('keyup',e=>{if(game.on)glift('key'+keyLane(e))},true);addEventListener('blur',()=>{for(const id of[...fingers.keys()])glift(id)});
+// The game has the keyboard to itself while it is open.
+addEventListener('keydown',e=>{if(!game.on)return;e.stopImmediatePropagation();if(e.key==='Escape')return cal?(calStop(),card('setup')):leave();const l=keyLane(e);
+ if(game.state==='cal'){if(e.key===' '||l!=null){e.preventDefault();if(!e.repeat)calTap(e)}}else if(game.state==='play'){if(l!=null){e.preventDefault();if(!e.repeat)gtap(l,e.timeStamp,'key'+l)}else if(e.key===' '){e.preventDefault();$('g-pause').click()}}},true);
+new ResizeObserver(()=>{if(game.on&&!playing)gdraw()}).observe(gcv);
 // ---- the two side records. Each list goes round twice, so there is always something above and below the needle.
 function sideDisc(id,dir,pick){
  const el=$(id),box=el.parentNode;let items=[],n=1,step=360,rot=0,cur=-1,held=null,timer=0,dragged=false;
@@ -422,7 +552,7 @@ function chart(m){$('chart').innerHTML=m.chart.map(b=>'<div>'+b.map(c=>`<span>${
 // ---- picture
 const cv=$('roll'),g2=cv.getContext('2d');let rafOn=false,lastKey='',lastPos='';
 function raf(){if(!rafOn){rafOn=true;requestAnimationFrame(tick)}}
-function tick(){rafOn=false;draw();if(playing)raf()}
+function tick(){rafOn=false;if(game.on)gdraw();else draw();if(playing)raf()}
 function draw(){
  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  g2.setTransform(d,0,0,d,0,0);g2.clearRect(0,0,w,h);
@@ -453,6 +583,6 @@ function draw(){
 const demo=(()=>{const b=new Band({sr:3000,seed:12,settings:{...s,roam:false,busy:.5,lead:'vibes',lickChance:0}});b.restart(false);let t=-6,o=null,notes=[];for(let i=0;i<6;i++){const m=b.next();if(!o)o=m;m.notes.forEach(n=>notes.push({...n,t:n.t+t}));t+=m.seconds}return{t:0,notes,chart:o.chart}})();
 chart(demo);$('chart').children[0].classList.add('on');$('chord').innerHTML=nameHTML(demo.chart[0][0]);say('Press Play and leave it running. Every chorus is improvised.');
 new ResizeObserver(()=>{if(!playing)draw()}).observe(cv);ui();draw();
-self.__combo={setFx,graph,setMix,play1,Band,mix,state:()=>({playing,bars,t:ctx?.currentTime,frame,sr:ctx?.sampleRate,licks,sched:sched.map(m=>[m.t,m.len])}),get:()=>({ctx,G})};
+self.__combo={game,songAt,calAt:()=>cal&&cal.at,setFx,graph,setMix,play1,Band,mix,state:()=>({playing,bars,t:ctx?.currentTime,frame,sr:ctx?.sampleRate,licks,sched:sched.map(m=>[m.t,m.len])}),get:()=>({ctx,G})};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>

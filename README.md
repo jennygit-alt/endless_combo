@@ -13,9 +13,10 @@ A band that never stops, improvising live in your browser. Good for work, study,
 - **Lick** drops The Lick into the solo. In Latin, it's El Lick.
 - **Sample** plays a short tune with a beginning and an end.
 - **Radio** fills the screen and moves between the styles in sets.
+- **Game** turns whatever the band improvises into a rhythm game: play the drums, the bass or the solo, with doubles, holds and slides. No two rounds are the same.
 - **The tray** at the bottom has moods, chords, instruments, a mixer and a stop timer.
 
-Space plays or pauses, L calls The Lick, and Esc closes things. On an iPhone, check the silent switch if you hear nothing. Add the page to your home screen to use it like an app; after the first visit it also works offline.
+Space plays or pauses, L calls The Lick, and Esc closes things. In the game, use J, K and L. On an iPhone, check the silent switch if you hear nothing. Add the page to your home screen to use it like an app; after the first visit it also works offline.
 
 ## How it works
 

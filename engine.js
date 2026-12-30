@@ -1343,5 +1343,50 @@
       swish: make(0.55, x => { const ns = noise(1600, 6000); for (let i = 0; i < x.length; i++) { const t = i / sr; x[i] = 0.1 * ns() * Math.sin(Math.PI * t / 0.55) ** 1.3; } }),
     };
   }
-  return { Band, PROGS, STEMS, NAMES, DEFAULTS, RANGE, VOICES };
+  // ---------- the game: turn a freshly improvised bar into taps ----------
+  // Three lanes, low to high. Each level sets how close together two taps may be; the most important notes win.
+  const LEVELS = { easy: { gap: 0.45, fall: 2.6, win: 1.25 }, medium: { gap: 0.23, fall: 2.1, win: 1 }, hard: { gap: 0.12, fall: 1.6, win: 0.9 } };
+  const HIT = { kick: [0, 0.95], tumba: [0, 0.7], conga: [0, 0.75], snare: [1, 1], gated: [1, 1], rim: [1, 0.9], clave: [1, 0.98], slap: [1, 0.7], tap: [1, 0.55], touch: [1, 0.3], swish: [1, 0.3], ride: [2, 0.6], bell: [2, 0.72], ting: [2, 0.7], tick: [2, 0.35], hat: [2, 0.45], shaker: [2, 0.25] };
+  function tapChart(m, part, level, st) {
+    const L = LEVELS[level], pool = {
+      solo: () => m.notes.filter(n => n.lead).map(n => ({ t: n.t, d: n.d, p: n.p, w: n.v + (n.lick ? 1 : 0) + (n.line ? 0.2 : 0), lick: n.lick })),
+      bass: () => m.notes.filter(n => n.inst === 'bass' && n.d > 0.08).map(n => ({ t: n.t, d: n.d, p: n.p, w: n.v })),
+      drums: () => m.hits.filter(h => HIT[h[0]]).map(h => ({ t: h[1], lane: HIT[h[0]][0], w: HIT[h[0]][1] * (0.7 + 0.3 * Math.min(1, h[2])) })),
+      comp: () => m.notes.filter(n => n.comp).map(n => ({ t: n.t, d: n.d, p: n.p, w: n.v })),
+    };
+    // If the chosen player is resting for the whole bar, sit in for someone who isn't.
+    let from = part, raw = []; for (const k of [part, 'solo', 'drums', 'bass', 'comp']) { raw = pool[k](); if (raw.length) { from = k; break; } }
+    raw.sort((a, b) => a.t - b.t);
+    const groups = []; for (const n of raw) { const g = groups[groups.length - 1]; if (g && n.t - g[0].t < 0.045) g.push(n); else groups.push([n]); }
+    const beat = t => { const x = t / m.spb; return Math.abs(x - Math.round(x)) < 0.08; };
+    const cands = groups.map(g => { const top = g.reduce((a, b) => (b.w > a.w || (b.w === a.w && b.p > a.p) ? b : a)), pair = g.find(n => n !== top && (n.lane != null ? n.lane !== top.lane && n.w > (level === 'hard' ? 0.6 : 0.68) : from !== 'comp' && Math.abs(n.p - top.p) > 2)); return { ...top, t: g[0].t, pair: pair ? (pair.lane ?? -1) : null, w: top.w + (beat(g[0].t) ? (level === 'easy' ? 0.6 : 0.15) : 0) }; });
+    const keep = []; for (const c of [...cands].sort((a, b) => b.w - a.w)) if (c.t - (st.last ?? -9) >= L.gap && keep.every(k => Math.abs(k.t - c.t) >= L.gap)) keep.push(c);
+    keep.sort((a, b) => a.t - b.t);
+    // A lone cymbal would sit in one lane, so spread it by the beat instead.
+    if (from === 'drums' && keep.length > 2 && keep.every(k => k.lane === keep[0].lane)) keep.forEach(k => { const x = Math.round(k.t / m.spb); k.lane = beat(k.t) ? x % 2 : 2; });
+    // Lanes follow the shape of the line, measured against what was played recently.
+    if (from !== st.from) { st.from = from; st.seen = []; }
+    if (from !== 'drums') { st.seen = [...st.seen, ...keep.map(k => k.p)].slice(-14); const lo = Math.min(...st.seen), hi = Math.max(...st.seen), mid = (lo + hi) / 2, r = Math.max(hi - lo, 6) / 6; keep.forEach(k => { k.lane = k.p < mid - r ? 0 : k.p > mid + r ? 2 : 1; }); }
+    // Long notes become holds, a long note that runs straight into another becomes a slide, and notes struck together become doubles.
+    const taps = [], hold = { easy: 0.8, medium: 0.62, hard: 0.5 }[level], rest = level === 'hard' ? 1 : 2, first = { easy: 9, medium: 0.3, hard: 0.22 }[level];
+    st.held ??= 9; st.twin ??= 9; let end = st.last ?? -9;
+    if (m.final && keep.length) { // the last chord: both thumbs, let it ring
+      const t = keep[0].t, e = t + Math.min(2.2, m.seconds - t - 0.4); for (const lane of [0, 2]) taps.push({ t, lane, lick: false, pair: 1, ...(e - t > 0.4 ? { end: e, path: [{ t, lane }] } : {}) });
+      st.last = -9; return { from, taps };
+    }
+    for (let i = 0; i < keep.length; i++) {
+      const k = keep[i], room = j => (keep[j] ? keep[j].t - 0.16 : m.seconds + m.spb), long = Math.min(k.t + (k.d || 0), room(i + 1), k.t + 2.6), tap = { t: k.t, lane: k.lane, lick: !!k.lick }; end = k.t; st.held++; st.twin++;
+      if (st.held > rest && !k.lick) {
+        const path = [{ t: k.t, lane: k.lane }]; let j = i, stop = long;
+        while (path.length < (level === 'hard' ? 3 : 2) && keep[j + 1] && !keep[j + 1].lick && keep[j].d >= first && keep[j + 1].t - keep[j].t - keep[j].d < 0.2 && keep[j + 1].lane !== keep[j].lane) {
+          const e = Math.min(keep[j + 1].t + (keep[j + 1].d || 0), room(j + 2), keep[j + 1].t + 1.6); if (e - keep[j + 1].t < 0.22) break; j++; path.push({ t: keep[j].t, lane: keep[j].lane }); stop = e;
+        }
+        if ((path.length > 1 && stop - k.t > 0.5) || (path.length === 1 && stop - k.t >= hold)) { taps.push({ ...tap, end: stop, path }); end = stop; st.held = 0; i = j; continue; }
+      }
+      const accent = m.idx % (level === 'easy' ? 8 : 4) === 0 && i === 0 && k.t < 0.12, twin = k.pair != null || accent;
+      if (twin && st.twin > (level === 'hard' ? 1 : level === 'medium' ? 4 : 7)) { const other = k.pair >= 0 && k.pair != null && k.pair !== k.lane ? k.pair : k.lane === 1 ? (i % 2 ? 0 : 2) : 2 - k.lane; tap.pair = 1; taps.push(tap, { t: k.t, lane: other, lick: tap.lick, pair: 1 }); st.twin = 0; } else taps.push(tap);
+    }
+    st.last = end - m.seconds; return { from, taps };
+  }
+  return { tapChart, LEVELS, Band, PROGS, STEMS, NAMES, DEFAULTS, RANGE, VOICES };
 });
