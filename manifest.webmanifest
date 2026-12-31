@@ -1,7 +1,7 @@
 {
   "name": "Endless combo",
   "short_name": "Endless combo",
-  "description": "A band that never stops: bossa nova, jazz, jazz-hop, Latin, vaporwave, lofi, blues, funk and electro swing, improvised live in your browser.",
+  "description": "A band that never stops: bossa nova, jazz, jazz-hop, Latin, vaporwave, lofi, blues, funk and electro swing, improvised live in your browser. With nine rhythm games to play along.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
